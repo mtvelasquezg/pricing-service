@@ -81,6 +81,30 @@ class PriceControllerTest(
             }
     }
 
+    @Test
+    fun `returns 400 when productId is invalid`() {
+        mockMvc.get("/prices") {
+            param("applicationDate", "2020-06-14T10:00:00")
+            param("productId", "0")
+            param("brandId", "1")
+        }
+            .andExpect {
+                status { isBadRequest() }
+            }
+    }
+
+    @Test
+    fun `returns 400 when brandId is invalid`() {
+        mockMvc.get("/prices") {
+            param("applicationDate", "2020-06-14T10:00:00")
+            param("productId", "35455")
+            param("brandId", "-1")
+        }
+            .andExpect {
+                status { isBadRequest() }
+            }
+    }
+
     private fun assertPrice(
         applicationDate: String,
         priceListId: Long,
