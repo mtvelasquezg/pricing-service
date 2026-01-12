@@ -53,11 +53,24 @@ Expected response (example):
 }
 ```
 
+## OpenAPI / Swagger
+
+Swagger UI is available at:
+```
+http://localhost:8080/swagger-ui.html
+```
+
 ## Database
 
 Uses H2 in-memory and Flyway for migrations:
 - `V1__create_price_rules_table.sql`
 - `V2__seed_price_rules_sample_data.sql`
+
+## Design Decisions
+
+- **Priority selection in domain**: the rule selection logic lives in `PriceSelectionService` to keep business rules in the domain and avoid coupling to persistence or REST.
+- **Repository filters by date range**: the JPA query already narrows by `brandId`, `productId`, and date range for efficiency; the domain still applies the priority rule.
+- **DTOs at REST boundary**: the REST layer maps domain objects to response DTOs to prevent leaking domain internals.
 
 ## Run
 
@@ -65,8 +78,21 @@ Uses H2 in-memory and Flyway for migrations:
 ./gradlew bootRun
 ```
 
+## Docker
+
+```
+docker compose up --build
+```
+
 ## Test
 
 ```
 ./gradlew test
+```
+
+## Lint
+
+```
+./gradlew ktlintCheck
+./gradlew ktlintFormat
 ```
