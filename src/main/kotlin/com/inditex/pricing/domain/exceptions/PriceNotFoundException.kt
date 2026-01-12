@@ -9,5 +9,5 @@ class PriceNotFoundException(
     productId: ProductId,
     applicationDate: LocalDateTime,
 ) : RuntimeException(
-    "No price found for brandId=$brandId, productId=$productId at applicationDate=$applicationDate"
-)
+        "No price found for brandId=$brandId, productId=$productId at applicationDate=$applicationDate",
+    )

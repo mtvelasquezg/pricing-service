@@ -1,9 +1,9 @@
 package com.inditex.pricing.domain.model
 
-import java.time.LocalDateTime
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertDoesNotThrow
+import java.time.LocalDateTime
 
 class TimeRangeTest {
     private val start = LocalDateTime.of(2026, 1, 13, 0, 0, 0)

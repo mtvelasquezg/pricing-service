@@ -7,7 +7,6 @@ import org.junit.jupiter.api.Test
 import java.time.LocalDateTime
 
 class PriceNotFoundExceptionTest {
-
     @Test
     fun `exception message should contain business context`() {
         val brandId = BrandId(1)

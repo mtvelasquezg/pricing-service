@@ -11,16 +11,15 @@ import com.inditex.pricing.domain.model.TimeRange
 import com.inditex.pricing.domain.ports.input.GetApplicablePriceQuery
 import com.inditex.pricing.domain.ports.output.PriceRuleRepository
 import com.inditex.pricing.domain.service.PriceSelectionService
-import java.math.BigDecimal
-import java.time.LocalDateTime
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Test
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
+import java.math.BigDecimal
+import java.time.LocalDateTime
 
 class GetApplicablePriceServiceTest {
-
     private val repository: PriceRuleRepository = mock()
     private val service = GetApplicablePriceService(repository, PriceSelectionService())
 
@@ -30,27 +29,30 @@ class GetApplicablePriceServiceTest {
 
     @Test
     fun `returns applicable price rule when found`() {
-        val rule = PriceRule(
-            brandId = brandId,
-            productId = productId,
-            priceListId = PriceListId(1),
-            priority = 0,
-            timeRange = TimeRange(
-                start = LocalDateTime.of(2026, 1, 13, 0, 0, 0),
-                end = LocalDateTime.of(2026, 1, 13, 23, 59, 59)
-            ),
-            money = Money.of(BigDecimal("35.50"), CurrencyCode.of("EUR"))
-        )
+        val rule =
+            PriceRule(
+                brandId = brandId,
+                productId = productId,
+                priceListId = PriceListId(1),
+                priority = 0,
+                timeRange =
+                    TimeRange(
+                        start = LocalDateTime.of(2026, 1, 13, 0, 0, 0),
+                        end = LocalDateTime.of(2026, 1, 13, 23, 59, 59),
+                    ),
+                money = Money.of(BigDecimal("35.50"), CurrencyCode.of("EUR")),
+            )
 
         whenever(repository.findApplicablePriceRules(brandId, productId, applicationDate)).thenReturn(listOf(rule))
 
-        val result = service.getApplicablePrice(
-            GetApplicablePriceQuery(
-                brandId = brandId.value,
-                productId = productId.value,
-                applicationDate = applicationDate
+        val result =
+            service.getApplicablePrice(
+                GetApplicablePriceQuery(
+                    brandId = brandId.value,
+                    productId = productId.value,
+                    applicationDate = applicationDate,
+                ),
             )
-        )
 
         assertEquals(rule, result)
     }
@@ -64,8 +66,8 @@ class GetApplicablePriceServiceTest {
                 GetApplicablePriceQuery(
                     brandId = brandId.value,
                     productId = productId.value,
-                    applicationDate = applicationDate
-                )
+                    applicationDate = applicationDate,
+                ),
             )
         }
     }

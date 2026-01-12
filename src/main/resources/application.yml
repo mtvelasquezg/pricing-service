@@ -8,6 +8,11 @@ spring:
     username: pricing_user
     password: pricing_pass
 
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
   flyway:
     enabled: true
     locations: classpath:db/migration

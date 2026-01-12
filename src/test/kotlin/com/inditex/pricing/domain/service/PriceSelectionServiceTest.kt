@@ -7,14 +7,13 @@ import com.inditex.pricing.domain.model.PriceListId
 import com.inditex.pricing.domain.model.PriceRule
 import com.inditex.pricing.domain.model.ProductId
 import com.inditex.pricing.domain.model.TimeRange
-import java.math.BigDecimal
-import java.time.LocalDateTime
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
+import java.math.BigDecimal
+import java.time.LocalDateTime
 
 class PriceSelectionServiceTest {
-
     private val service = PriceSelectionService()
     private val brandId = BrandId(1L)
     private val productId = ProductId(35455L)
@@ -50,13 +49,17 @@ class PriceSelectionServiceTest {
         assertNull(result)
     }
 
-    private fun priceRule(priority: Int, start: String, end: String): PriceRule =
+    private fun priceRule(
+        priority: Int,
+        start: String,
+        end: String,
+    ): PriceRule =
         PriceRule(
             brandId = brandId,
             productId = productId,
             priceListId = PriceListId(1L),
             priority = priority,
             timeRange = TimeRange(LocalDateTime.parse(start), LocalDateTime.parse(end)),
-            money = Money.of(BigDecimal("35.50"), eur)
+            money = Money.of(BigDecimal("35.50"), eur),
         )
 }

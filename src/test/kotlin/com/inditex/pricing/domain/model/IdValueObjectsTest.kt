@@ -5,7 +5,6 @@ import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Test
 
 class IdValueObjectsTest {
-
     @Test
     fun `BrandId must be positive`() {
         assertThrows(IllegalArgumentException::class.java) { BrandId(0) }

@@ -10,17 +10,17 @@ import com.inditex.pricing.domain.model.TimeRange
 import com.inditex.pricing.infrastructure.outgoing.persistence.entity.PriceRuleEntity
 
 object PriceRuleEntityMapper {
-
     fun toDomain(entity: PriceRuleEntity): PriceRule =
         PriceRule(
             brandId = BrandId(entity.brandId),
             productId = ProductId(entity.productId),
             priceListId = PriceListId(entity.priceList),
             priority = entity.priority,
-            timeRange = TimeRange(
-                start = entity.startDate,
-                end = entity.endDate
-            ),
-            money = Money.of(entity.price, CurrencyCode.of(entity.curr))
+            timeRange =
+                TimeRange(
+                    start = entity.startDate,
+                    end = entity.endDate,
+                ),
+            money = Money.of(entity.price, CurrencyCode.of(entity.curr)),
         )
 }

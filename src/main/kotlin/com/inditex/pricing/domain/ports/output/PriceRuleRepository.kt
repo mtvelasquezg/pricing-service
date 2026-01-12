@@ -6,7 +6,6 @@ import com.inditex.pricing.domain.model.ProductId
 import java.time.LocalDateTime
 
 interface PriceRuleRepository {
-
     /**
      * Returns all applicable PriceRules for the given moment.
      */

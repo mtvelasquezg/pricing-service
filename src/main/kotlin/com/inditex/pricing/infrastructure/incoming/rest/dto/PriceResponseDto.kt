@@ -10,5 +10,5 @@ data class PriceResponseDto(
     val startDate: LocalDateTime,
     val endDate: LocalDateTime,
     val price: BigDecimal,
-    val currency: String
+    val currency: String,
 )

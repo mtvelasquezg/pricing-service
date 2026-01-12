@@ -5,7 +5,7 @@ import java.math.RoundingMode
 
 data class Money(
     val amount: BigDecimal,
-    val currency: CurrencyCode
+    val currency: CurrencyCode,
 ) {
     init {
         require(amount >= BigDecimal.ZERO) { "amount must be non-negative." }
@@ -13,9 +13,11 @@ data class Money(
     }
 
     companion object {
-        fun of(rawAmount: BigDecimal, currency: CurrencyCode): Money =
-            Money(rawAmount.setScale(2, RoundingMode.HALF_UP), currency)
-        }
+        fun of(
+            rawAmount: BigDecimal,
+            currency: CurrencyCode,
+        ): Money = Money(rawAmount.setScale(2, RoundingMode.HALF_UP), currency)
+    }
 
     override fun toString(): String = "$amount $currency"
 }

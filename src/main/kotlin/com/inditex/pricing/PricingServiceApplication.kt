@@ -7,5 +7,5 @@ import org.springframework.boot.runApplication
 class PricingServiceApplication
 
 fun main(args: Array<String>) {
-	runApplication<PricingServiceApplication>(*args)
+    runApplication<PricingServiceApplication>(*args)
 }

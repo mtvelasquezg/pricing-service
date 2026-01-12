@@ -19,7 +19,7 @@ class GetApplicablePriceService(
 
         return priceSelectionService.selectApplicable(
             priceRuleRepository.findApplicablePriceRules(brandId, productId, query.applicationDate),
-            query.applicationDate
+            query.applicationDate,
         ) ?: throw PriceNotFoundException(brandId, productId, query.applicationDate)
     }
 }

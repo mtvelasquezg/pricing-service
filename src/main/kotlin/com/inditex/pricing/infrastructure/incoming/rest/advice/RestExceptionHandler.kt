@@ -8,7 +8,6 @@ import org.springframework.web.bind.annotation.ExceptionHandler
 
 @ControllerAdvice
 class RestExceptionHandler {
-
     @ExceptionHandler(PriceNotFoundException::class)
     fun handlePriceNotFound(ex: PriceNotFoundException): ResponseEntity<ApiErrorResponse> =
         ResponseEntity.status(HttpStatus.NOT_FOUND).body(ApiErrorResponse(ex.message ?: "Price not found"))

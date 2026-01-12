@@ -2,7 +2,6 @@ package com.inditex.pricing.domain.model
 
 @JvmInline
 value class CurrencyCode private constructor(val value: String) {
-
     companion object {
         private val ISO_4217 = Regex("^[A-Z]{3}$")
 

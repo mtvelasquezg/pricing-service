@@ -7,7 +7,6 @@ import org.junit.jupiter.api.Test
 import java.math.BigDecimal
 
 class MoneyTest {
-
     private val eur = CurrencyCode.of("EUR")
 
     @Test

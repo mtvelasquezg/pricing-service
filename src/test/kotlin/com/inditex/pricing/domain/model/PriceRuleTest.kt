@@ -8,7 +8,6 @@ import java.math.BigDecimal
 import java.time.LocalDateTime
 
 class PriceRuleTest {
-
     private val brandId = BrandId(1)
     private val productId = ProductId(35455)
     private val priceListId = PriceListId(1)
@@ -18,14 +17,15 @@ class PriceRuleTest {
     private val end = LocalDateTime.of(2020, 6, 14, 23, 59, 59)
     private val timeRange = TimeRange(start, end)
 
-    private val priceRule = PriceRule(
-        brandId = brandId,
-        productId = productId,
-        priceListId = priceListId,
-        priority = 1,
-        timeRange = timeRange,
-        money = money
-    )
+    private val priceRule =
+        PriceRule(
+            brandId = brandId,
+            productId = productId,
+            priceListId = priceListId,
+            priority = 1,
+            timeRange = timeRange,
+            money = money,
+        )
 
     @Test
     fun `applies when moment is inside time range`() {
@@ -57,7 +57,7 @@ class PriceRuleTest {
                 priceListId,
                 priority = -1,
                 timeRange,
-                money
+                money,
             )
         }
     }

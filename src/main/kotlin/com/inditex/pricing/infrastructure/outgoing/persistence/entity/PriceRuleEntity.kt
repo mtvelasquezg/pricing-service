@@ -15,28 +15,20 @@ class PriceRuleEntity(
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     val id: Long? = null,
-
     @Column(name = "brand_id", nullable = false)
     val brandId: Long,
-
     @Column(name = "product_id", nullable = false)
     val productId: Long,
-
     @Column(name = "price_list", nullable = false)
     val priceList: Long,
-
     @Column(name = "priority", nullable = false)
     val priority: Int,
-
     @Column(name = "start_date", nullable = false)
     val startDate: LocalDateTime,
-
     @Column(name = "end_date", nullable = false)
     val endDate: LocalDateTime,
-
     @Column(name = "price", nullable = false, precision = 10, scale = 2)
     val price: BigDecimal,
-
     @Column(name = "curr", nullable = false, length = 3)
     val curr: String,
 )

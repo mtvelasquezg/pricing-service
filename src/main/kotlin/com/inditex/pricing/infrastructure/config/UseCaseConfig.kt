@@ -9,15 +9,12 @@ import org.springframework.context.annotation.Configuration
 
 @Configuration
 class UseCaseConfig {
-
     @Bean
-    fun priceSelectionService(): PriceSelectionPort =
-        PriceSelectionService()
+    fun priceSelectionService(): PriceSelectionPort = PriceSelectionService()
 
     @Bean
     fun getApplicablePriceUseCase(
         priceRuleRepository: PriceRuleRepository,
-        priceSelectionService: PriceSelectionPort
-    ): GetApplicablePriceService =
-        GetApplicablePriceService(priceRuleRepository, priceSelectionService)
+        priceSelectionService: PriceSelectionPort,
+    ): GetApplicablePriceService = GetApplicablePriceService(priceRuleRepository, priceSelectionService)
 }

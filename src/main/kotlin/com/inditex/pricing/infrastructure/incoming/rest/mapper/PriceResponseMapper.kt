@@ -4,7 +4,6 @@ import com.inditex.pricing.domain.model.PriceRule
 import com.inditex.pricing.infrastructure.incoming.rest.dto.PriceResponseDto
 
 object PriceResponseMapper {
-
     fun toDto(rule: PriceRule): PriceResponseDto =
         PriceResponseDto(
             productId = rule.productId.value,
@@ -13,6 +12,6 @@ object PriceResponseMapper {
             startDate = rule.timeRange.start,
             endDate = rule.timeRange.end,
             price = rule.money.amount,
-            currency = rule.money.currency.value
+            currency = rule.money.currency.value,
         )
 }

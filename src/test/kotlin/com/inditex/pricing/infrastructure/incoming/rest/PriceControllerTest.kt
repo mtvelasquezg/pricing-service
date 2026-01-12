@@ -11,9 +11,8 @@ import org.springframework.test.web.servlet.get
 @SpringBootTest
 @AutoConfigureMockMvc
 class PriceControllerTest(
-    @Autowired private val mockMvc: MockMvc
+    @Autowired private val mockMvc: MockMvc,
 ) {
-
     @Test
     fun `test 1 - 2020-06-14 10-00 for product 35455 and brand 1`() {
         assertPrice(
@@ -21,7 +20,7 @@ class PriceControllerTest(
             priceListId = 1,
             startDate = "2020-06-14T00:00:00",
             endDate = "2020-12-31T23:59:59",
-            price = 35.50
+            price = 35.50,
         )
     }
 
@@ -32,7 +31,7 @@ class PriceControllerTest(
             priceListId = 2,
             startDate = "2020-06-14T15:00:00",
             endDate = "2020-06-14T18:30:00",
-            price = 25.45
+            price = 25.45,
         )
     }
 
@@ -43,7 +42,7 @@ class PriceControllerTest(
             priceListId = 1,
             startDate = "2020-06-14T00:00:00",
             endDate = "2020-12-31T23:59:59",
-            price = 35.50
+            price = 35.50,
         )
     }
 
@@ -54,7 +53,7 @@ class PriceControllerTest(
             priceListId = 3,
             startDate = "2020-06-15T00:00:00",
             endDate = "2020-06-15T11:00:00",
-            price = 30.50
+            price = 30.50,
         )
     }
 
@@ -65,7 +64,7 @@ class PriceControllerTest(
             priceListId = 4,
             startDate = "2020-06-15T16:00:00",
             endDate = "2020-12-31T23:59:59",
-            price = 38.95
+            price = 38.95,
         )
     }
 
@@ -87,7 +86,7 @@ class PriceControllerTest(
         priceListId: Long,
         startDate: String,
         endDate: String,
-        price: Double
+        price: Double,
     ) {
         mockMvc.get("/prices") {
             param("applicationDate", applicationDate)
