@@ -26,6 +26,18 @@ infrastructure/
   config/             bean wiring
 ```
 
+## Request Flow
+
+```mermaid
+flowchart LR
+    Client[Client] -->|HTTP GET /prices| Controller[REST Adapter]
+    Controller --> UseCase[GetApplicablePriceUseCase]
+    UseCase --> Domain[PriceSelectionService]
+    UseCase --> RepoPort[PriceRuleRepository (port)]
+    RepoPort --> JpaAdapter[JPA Adapter]
+    JpaAdapter --> H2[(H2 / Flyway)]
+```
+
 ## Endpoint
 
 `GET /prices`
