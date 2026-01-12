@@ -8,7 +8,6 @@ import com.inditex.pricing.domain.ports.input.GetApplicablePriceQuery
 import com.inditex.pricing.domain.ports.input.GetApplicablePriceUseCase
 import com.inditex.pricing.domain.ports.output.PriceRuleRepository
 import com.inditex.pricing.domain.service.PriceSelectionPort
-import java.time.LocalDateTime
 
 class GetApplicablePriceService(
     private val priceRuleRepository: PriceRuleRepository,
