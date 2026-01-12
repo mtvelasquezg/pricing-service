@@ -9,6 +9,7 @@ import com.inditex.pricing.domain.model.PriceRule
 import com.inditex.pricing.domain.model.ProductId
 import com.inditex.pricing.domain.model.TimeRange
 import com.inditex.pricing.domain.ports.output.PriceRuleRepository
+import com.inditex.pricing.domain.service.PriceSelectionService
 import java.math.BigDecimal
 import java.time.LocalDateTime
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -20,7 +21,7 @@ import org.mockito.kotlin.whenever
 class GetApplicablePriceServiceTest {
 
     private val repository: PriceRuleRepository = mock()
-    private val service = GetApplicablePriceService(repository)
+    private val service = GetApplicablePriceService(repository, PriceSelectionService())
 
     private val brandId = BrandId(1L)
     private val productId = ProductId(35455L)
@@ -40,7 +41,7 @@ class GetApplicablePriceServiceTest {
             money = Money.of(BigDecimal("35.50"), CurrencyCode.of("EUR"))
         )
 
-        whenever(repository.findTopApplicablePriceRule(brandId, productId, applicationDate)).thenReturn(rule)
+        whenever(repository.findApplicablePriceRules(brandId, productId, applicationDate)).thenReturn(listOf(rule))
 
         val result = service.getApplicablePrice(brandId, productId, applicationDate)
 
@@ -49,7 +50,7 @@ class GetApplicablePriceServiceTest {
 
     @Test
     fun `throws PriceNotFoundException when no rule found`() {
-        whenever(repository.findTopApplicablePriceRule(brandId, productId, applicationDate)).thenReturn(null)
+        whenever(repository.findApplicablePriceRules(brandId, productId, applicationDate)).thenReturn(emptyList())
 
         assertThrows(PriceNotFoundException::class.java) {
             service.getApplicablePrice(brandId, productId, applicationDate)

@@ -8,11 +8,11 @@ import java.time.LocalDateTime
 interface PriceRuleRepository {
 
     /**
-     * Returns the applicable PriceRule with the highest priority for the given moment, if any.
+     * Returns all applicable PriceRules for the given moment.
      */
-    fun findTopApplicablePriceRule(
+    fun findApplicablePriceRules(
         brandId: BrandId,
         productId: ProductId,
         applicationDate: LocalDateTime,
-    ): PriceRule?
+    ): List<PriceRule>
 }

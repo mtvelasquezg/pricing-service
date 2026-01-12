@@ -10,7 +10,7 @@ CREATE TABLE price_rules (
     end_date    TIMESTAMP   NOT NULL,
 
     price       DECIMAL(10,2)   NOT NULL,
-    curr        CHAR(3)         NOT NULL
+    curr        VARCHAR(3)      NOT NULL
 );
 
 CREATE INDEX idx_prices_brand_product
