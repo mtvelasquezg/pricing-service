@@ -119,6 +119,10 @@ Checklist:
 ./gradlew test
 ```
 
+## CI
+
+GitHub Actions runs `./gradlew test` and `./gradlew ktlintCheck` on push and PRs.
+
 ## Lint
 
 ```
