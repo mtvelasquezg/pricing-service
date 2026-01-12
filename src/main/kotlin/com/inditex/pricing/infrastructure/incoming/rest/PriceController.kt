@@ -6,6 +6,8 @@ import com.inditex.pricing.infrastructure.incoming.rest.dto.PriceResponseDto
 import com.inditex.pricing.infrastructure.incoming.rest.mapper.PriceResponseMapper
 import io.micrometer.core.instrument.MeterRegistry
 import io.micrometer.core.instrument.Timer
+import io.swagger.v3.oas.annotations.Operation
+import io.swagger.v3.oas.annotations.Parameter
 import jakarta.validation.constraints.NotNull
 import jakarta.validation.constraints.Positive
 import org.springframework.format.annotation.DateTimeFormat
@@ -24,16 +26,20 @@ class PriceController(
     private val meterRegistry: MeterRegistry,
 ) {
     @GetMapping
+    @Operation(summary = "Get applicable price", description = "Returns the price rule that applies to a product at a given date.")
     fun getApplicablePrice(
         @RequestParam("applicationDate")
         @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
         @NotNull
+        @Parameter(example = "2020-06-14T10:00:00")
         applicationDate: LocalDateTime,
         @RequestParam("productId")
         @Positive
+        @Parameter(example = "35455")
         productId: Long,
         @RequestParam("brandId")
         @Positive
+        @Parameter(example = "1")
         brandId: Long,
     ): PriceResponseDto {
         val sample = Timer.start(meterRegistry)

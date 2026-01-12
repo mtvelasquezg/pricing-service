@@ -60,6 +60,18 @@ Swagger UI is available at:
 http://localhost:8080/swagger-ui.html
 ```
 
+## Observability
+
+Actuator endpoints:
+- `/actuator/health`
+- `/actuator/info`
+- `/actuator/metrics`
+- `/actuator/prometheus`
+
+Custom metrics:
+- `pricing.requests` counter tagged by `result` (`success`, `not_found`, `validation_error`)
+- `pricing.request.duration` timer for request latency
+
 ## Database
 
 Uses H2 in-memory and Flyway for migrations:
@@ -84,6 +96,11 @@ Uses H2 in-memory and Flyway for migrations:
 docker compose up --build
 ```
 
+Checklist:
+- Service available at `http://localhost:8080`
+- Swagger UI at `http://localhost:8080/swagger-ui.html`
+- Health check at `http://localhost:8080/actuator/health`
+
 ## Test
 
 ```
@@ -96,3 +113,12 @@ docker compose up --build
 ./gradlew ktlintCheck
 ./gradlew ktlintFormat
 ```
+
+## Coverage
+
+```
+./gradlew test jacocoTestReport
+```
+
+Report:
+`build/reports/jacoco/test/html/index.html`
