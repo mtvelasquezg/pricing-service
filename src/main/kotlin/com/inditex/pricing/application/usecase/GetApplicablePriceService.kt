@@ -13,17 +13,13 @@ class GetApplicablePriceService(
     private val priceRuleRepository: PriceRuleRepository,
     private val priceSelectionService: PriceSelectionPort,
 ) : GetApplicablePriceUseCase {
-    override fun getApplicablePrice(query: GetApplicablePriceQuery): PriceRule =
-        priceSelectionService.selectApplicable(
-            priceRuleRepository.findApplicablePriceRules(
-                BrandId(query.brandId),
-                ProductId(query.productId),
-                query.applicationDate
-            ),
+    override fun getApplicablePrice(query: GetApplicablePriceQuery): PriceRule {
+        val brandId = BrandId(query.brandId)
+        val productId = ProductId(query.productId)
+
+        return priceSelectionService.selectApplicable(
+            priceRuleRepository.findApplicablePriceRules(brandId, productId, query.applicationDate),
             query.applicationDate
-        ) ?: throw PriceNotFoundException(
-            BrandId(query.brandId),
-            ProductId(query.productId),
-            query.applicationDate
-        )
+        ) ?: throw PriceNotFoundException(brandId, productId, query.applicationDate)
+    }
 }

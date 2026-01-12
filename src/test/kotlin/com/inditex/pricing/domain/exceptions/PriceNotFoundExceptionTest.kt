@@ -2,7 +2,7 @@ package com.inditex.pricing.domain.exceptions
 
 import com.inditex.pricing.domain.model.BrandId
 import com.inditex.pricing.domain.model.ProductId
-import org.junit.jupiter.api.Assertions.*
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.time.LocalDateTime
 
