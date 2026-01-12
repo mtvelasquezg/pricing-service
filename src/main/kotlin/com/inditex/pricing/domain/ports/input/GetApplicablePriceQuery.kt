@@ -1,4 +1,4 @@
-package com.inditex.pricing.application.dto
+package com.inditex.pricing.domain.ports.input
 
 import java.time.LocalDateTime
 
